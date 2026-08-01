@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block extra_head %}
+<style>
+    .weather-shell {
+        display: grid;
+        gap: 1rem;
+    }
+
+    .weather-card {
+        background: linear-gradient(135deg, rgba(12, 34, 24, 0.96), rgba(8, 24, 17, 0.96));
+        border: 1px solid rgba(97, 232, 157, 0.2);
+        padding: 1.25rem;
+        border-radius: 16px;
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+        color: #f5fff8;
+    }
+
+    .weather-card h3 {
+        margin-top: 0;
+        color: #f5fff8;
+        font-size: 19px;
+        font-weight: 700;
+    }
+
+    .info-row {
+        font-size: 15px;
+        margin: 10px 0;
+        line-height: 1.6;
+        color: #dcefe2;
+        font-weight: 500;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-3">
+    <div class="weather-shell">
+        <div class="weather-card">
+            <h3 data-i18n="telemetry_heading">📍 Location Telemetry: {{ weather.city }}</h3>
+            <p class="info-row"><strong data-i18n="temperature_label">Temperature:</strong> {{ weather.temperature }}</p>
+            <p class="info-row"><strong data-i18n="condition_label">Condition:</strong> {{ weather.condition }}</p>
+            <p class="info-row"><strong data-i18n="humidity_label">Humidity:</strong> {{ weather.humidity }} | <strong data-i18n="rainfall_label">Rainfall:</strong> {{ weather.rainfall }}</p>
+        </div>
+
+        <div class="weather-card">
+            <h3 data-i18n="rain_heading">🌧️ Rain & Crop Status</h3>
+            <p class="info-row"><strong data-i18n="status_label">Status:</strong> {{ weather.rain_status }}</p>
+        </div>
+
+        <div class="weather-card">
+            <h3 data-i18n="advisory_heading">💡 Meteorological Advisory</h3>
+            <p class="info-row">{{ weather.advisory }}</p>
+        </div>
+
+        <div class="weather-card">
+            <h3 data-i18n="soil_heading">🌱 Soil Nutrient & Leaching Risk</h3>
+            <p class="info-row"><strong data-i18n="risk_level_label">Risk Level:</strong> {{ weather.soil_risk }}</p>
+        </div>
+
+        <div class="weather-card" style="background: linear-gradient(135deg, rgba(11, 37, 25, 0.98), rgba(5, 20, 14, 0.98)); border-color: rgba(97, 232, 157, 0.28);">
+            <h3 data-i18n="irrigation_heading">💧 Smart Irrigation & Water Volume Calculator</h3>
+            <p class="info-row">{{ weather.irrigation_advice }}</p>
+            <p class="info-row" style="font-weight: bold; margin-top: 10px;">{{ weather.volume_recommendation }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="container py-5">
+    <h2 class="fw-bold mb-4">Settings</h2>
+    <div class="card shadow-sm p-4">
+        <form method="post">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label class="form-label">Theme</label>
+                    <select class="form-select" name="theme">
+                        <option value="light" {% if settings.theme == 'light' %}selected{% endif %}>Light</option>
+                        <option value="dark" {% if settings.theme == 'dark' %}selected{% endif %}>Dark</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Language</label>
+                    <select class="form-select" name="language">
+                        <option value="en" {% if settings.language == 'en' %}selected{% endif %}>English</option>
+                        <option value="te" {% if settings.language == 'te' %}selected{% endif %}>Telugu</option>
+                        <option value="hi" {% if settings.language == 'hi' %}selected{% endif %}>Hindi</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-check form-switch mt-4">
+                <input class="form-check-input" type="checkbox" name="notifications" value="1" {% if settings.notifications %}checked{% endif %}>
+                <label class="form-check-label">Notifications</label>
+            </div>
+            <div class="form-check form-switch mt-3">
+                <input class="form-check-input" type="checkbox" name="offline_mode" value="1" {% if settings.offline_mode %}checked{% endif %}>
+                <label class="form-check-label">Offline Mode</label>
+            </div>
+            <div class="form-check form-switch mt-3">
+                <input class="form-check-input" type="checkbox" name="voice_enabled" value="1" {% if settings.voice_enabled %}checked{% endif %}>
+                <label class="form-check-label">Voice Enabled</label>
+            </div>
+            <div class="form-check form-switch mt-3">
+                <input class="form-check-input" type="checkbox" name="irrigation_enabled" value="1" {% if settings.irrigation_enabled %}checked{% endif %}>
+                <label class="form-check-label">Automatic Irrigation</label>
+            </div>
+            <div class="mt-4">
+                <label class="form-label">Voice Speed</label>
+                <input type="range" class="form-range" name="voice_speed" min="0.5" max="2" step="0.1" value="{{ settings.voice_speed }}">
+            </div>
+            <button class="btn btn-success mt-4" type="submit">Save Settings</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

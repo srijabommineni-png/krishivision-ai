@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-3">
+    <div class="hero-section">
+        <h2 data-i18n="home_heading">🌿 AI Crop Disease Detection & Advisory</h2>
+        <p data-i18n="home_desc">Upload a clear photo of an infected crop leaf to get instant pathology reports, AI confidence scores, and expert pesticide treatments tailored for healthier yields.</p>
+    </div>
+
+    <div class="scan-card">
+        <form method="POST" action="{{ url_for('main.home') }}" enctype="multipart/form-data" class="scan-form">
+            <div class="form-group">
+                <label data-i18n="crop_label">🌱 Enter Crop Name (e.g., Tomato, Rice, Potato, Cotton, Mango):</label>
+                <input type="text" name="crop_name" data-i18n-placeholder="crop_placeholder" placeholder="Type crop name here..." required>
+            </div>
+
+            <div class="form-group">
+                <label data-i18n="leaf_label">📸 Upload Leaf Image:</label>
+                <input type="file" name="file" accept="image/*" required>
+            </div>
+
+            <input type="hidden" name="lang" id="formLangInput" value="{{ current_lang }}">
+
+            <button type="submit" class="btn-submit" data-i18n="btn_detect">Detect Disease & Recommendations</button>
+        </form>
+    </div>
+
+    {% if result %}
+    <div class="result-box">
+        <h3>🔬 AI Scan Pathology Report</h3>
+        <p class="result-item"><strong>Crop Scanned:</strong> {{ result.crop }}</p>
+        <p class="result-item" style="font-weight: bold;"><strong>Disease Detected:</strong> {{ result.disease }}</p>
+        <p class="result-item"><strong>AI Confidence Score:</strong> {{ result.confidence }}</p>
+        <hr style="border: 0; border-top: 2px solid #74c69d; margin: 18px 0;">
+        <p class="result-item"><strong>Leaf Symptoms:</strong> {{ result.symptoms }}</p>
+        <p class="result-item" style="font-weight: bold;"><strong>💊 Pesticide & Treatment Recommended:</strong> {{ result.pesticides }}</p>
+        <p class="result-item"><strong>🛡️ Preventive Care:</strong> {{ result.prevention }}</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    const globalTranslations = {{ translations | tojson }};
+
+    function changeLanguage(lang) {
+        localStorage.setItem('selected_language', lang);
+        const formLang = document.getElementById('formLangInput');
+        if (formLang) formLang.value = lang;
+
+        const urlParams = new URLSearchParams(window.location.search);
+        urlParams.set('lang', lang);
+        window.location.search = urlParams.toString();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const savedLang = urlParams.get('lang') || localStorage.getItem('selected_language') || 'en';
+
+        const selectBox = document.getElementById('languageSelect');
+        if (selectBox) selectBox.value = savedLang;
+
+        const formLang = document.getElementById('formLangInput');
+        if (formLang) formLang.value = savedLang;
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (globalTranslations[savedLang] && globalTranslations[savedLang][key]) {
+                el.textContent = globalTranslations[savedLang][key];
+            }
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            if (globalTranslations[savedLang] && globalTranslations[savedLang][key]) {
+                el.placeholder = globalTranslations[savedLang][key];
+            }
+        });
+    });
+</script>
+{% endblock %}

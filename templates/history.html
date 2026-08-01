@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block extra_head %}
+<style>
+    .history-card {
+        background: linear-gradient(135deg, rgba(12, 34, 24, 0.96), rgba(8, 24, 17, 0.96));
+        border: 1px solid rgba(97, 232, 157, 0.24);
+        padding: 1.25rem;
+        border-radius: 16px;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.26);
+        color: #f5fff8;
+    }
+
+    .history-card h2 {
+        color: #f5fff8;
+        margin-bottom: 0.85rem;
+    }
+
+    .history-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        background: transparent;
+    }
+
+    .history-table th,
+    .history-table td {
+        padding: 12px 14px;
+        border: 1px solid rgba(97, 232, 157, 0.2);
+        text-align: left;
+        color: #f5fff8;
+        vertical-align: top;
+    }
+
+    .history-table th {
+        background: rgba(97, 232, 157, 0.15);
+        color: #f5fff8;
+        font-weight: 700;
+    }
+
+    .history-table tbody tr:nth-child(even) {
+        background: rgba(255, 255, 255, 0.04);
+    }
+
+    .history-table tbody tr:hover {
+        background: rgba(97, 232, 157, 0.12);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-3">
+    <div class="history-card">
+        <h2>📜 Prediction & Scan History</h2>
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>Date / Time</th>
+                    <th>Crop Name</th>
+                    <th>Detected Disease</th>
+                    <th>Confidence</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Today, 10:15 AM</td>
+                    <td>Tomato</td>
+                    <td>Fungal Leaf Spot</td>
+                    <td>91%</td>
+                </tr>
+                <tr>
+                    <td>Yesterday, 6:40 PM</td>
+                    <td>Rice</td>
+                    <td>Brown Spot</td>
+                    <td>87%</td>
+                </tr>
+                <tr>
+                    <td>Jul 29, 8:10 AM</td>
+                    <td>Potato</td>
+                    <td>Late Blight</td>
+                    <td>94%</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="login-page-section container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
+            <div class="card login-card shadow-sm p-0 overflow-hidden border-0 rounded-4">
+                <div class="login-banner">
+                    <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1600&q=80"
+                         alt="Farmer wearing traditional white clothing and a turban actively sowing plant seeds in a lush green agricultural field"
+                         class="img-fluid w-100"
+                         loading="eager"
+                         onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1600&q=80';">
+                    <div class="login-banner-overlay">
+                        <div class="login-banner-content">
+                            <span class="login-banner-title">Sowing Success Together</span>
+                            <span class="login-banner-subtitle">Secure access to KrishiVision AI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body login-card-body p-4 p-md-5">
+                    <h2 class="fw-bold mb-2">Welcome Back</h2>
+                    <p class="text-muted mb-4">Access your farmer dashboard and smart advisory tools.</p>
+
+                    {% if error %}
+                    <div class="alert alert-danger border-0 shadow-sm" role="alert">{{ error }}</div>
+                    {% endif %}
+
+                    <form method="post">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Username</label>
+                            <input class="form-control login-input" name="username" required autocomplete="off" placeholder="Enter your username">
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Password</label>
+                            <input type="password" class="form-control login-input" name="password" required placeholder="Enter your password">
+                        </div>
+                        <button class="btn btn-success w-100 py-2.5 fw-bold shadow-sm" type="submit">Login to Dashboard</button>
+                    </form>
+                    <p class="text-center text-muted mt-4 mb-0">New here? <a href="{{ url_for('main.register') }}" class="fw-bold text-decoration-none">Create an Account</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

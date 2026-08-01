@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm p-4">
+                <h2 class="fw-bold mb-3" data-i18n="profile_title">Profile</h2>
+                <form method="post" enctype="multipart/form-data">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" data-i18n="profile_phone">Phone</label>
+                            <input class="form-control" name="phone" value="{{ user.profile.phone }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" data-i18n="profile_pref_lang">Preferred Language</label>
+                            <select class="form-select" name="preferred_language">
+                                <option value="en" {% if user.profile.preferred_language == 'en' %}selected{% endif %}>English</option>
+                                <option value="te" {% if user.profile.preferred_language == 'te' %}selected{% endif %}>Telugu</option>
+                                <option value="hi" {% if user.profile.preferred_language == 'hi' %}selected{% endif %}>Hindi</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" data-i18n="profile_village">Village</label>
+                            <input class="form-control" name="village" value="{{ user.profile.village }}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" data-i18n="profile_district">District</label>
+                            <input class="form-control" name="district" value="{{ user.profile.district }}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" data-i18n="profile_state">State</label>
+                            <input class="form-control" name="state" value="{{ user.profile.state }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" data-i18n="profile_farm_size">Farm Size (acres)</label>
+                            <input type="number" step="0.1" class="form-control" name="farm_size" value="{{ user.profile.farm_size }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" data-i18n="profile_main_crops">Main Crops</label>
+                            <input class="form-control" name="main_crops" value="{{ user.profile.main_crops }}">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" data-i18n="profile_photo">Profile Photo</label>
+                            <input class="form-control" type="file" name="profile_photo">
+                        </div>
+                    </div>
+                    <button class="btn btn-success mt-4" type="submit" data-i18n="profile_save">Save Profile</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

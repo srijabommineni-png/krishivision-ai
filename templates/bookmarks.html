@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm p-4 mb-4">
+                <h2 class="fw-bold mb-3">Bookmarks</h2>
+                <form method="post">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Category</label>
+                            <select class="form-select" name="category">
+                                <option value="disease">Disease</option>
+                                <option value="treatment">Treatment</option>
+                                <option value="pesticide">Pesticide</option>
+                                <option value="crop">Crop Recommendation</option>
+                                <option value="weather">Weather Report</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Title</label>
+                            <input class="form-control" name="title" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Reference</label>
+                            <input class="form-control" name="reference">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Details</label>
+                            <textarea class="form-control" name="details" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <button class="btn btn-success mt-3" type="submit">Add Bookmark</button>
+                </form>
+            </div>
+            <div class="card shadow-sm p-4">
+                <h4>Saved Bookmarks</h4>
+                <ul class="list-group list-group-flush">
+                    {% for bookmark in bookmarks %}
+                    <li class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-start gap-3">
+                            <div>
+                                <strong>{{ bookmark.title }}</strong>
+                                <p class="mb-1 text-muted">{{ bookmark.category | capitalize }}{% if bookmark.reference %} · {{ bookmark.reference }}{% endif %}</p>
+                                <p class="mb-0">{{ bookmark.details }}</p>
+                            </div>
+                        </div>
+                    </li>
+                    {% else %}
+                    <li class="list-group-item text-muted">No bookmarks saved yet.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

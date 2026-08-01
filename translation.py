@@ -1,0 +1,38 @@
+TRANSLATIONS = {
+    "en": {
+        "nav_home": "Home",
+        "nav_chatbot": "AI Chatbot",
+        "nav_weather": "Weather Intelligence",
+        "nav_centers": "Nearby Centers",
+        "title": "KrishiVision AI - Smart Farming Assistant",
+        "detect_header": "Crop Disease Detection",
+        "upload_text": "Upload or Capture Leaf Image",
+        "detect_btn": "Detect Disease",
+        "voice_listen": "Start Listening",
+        "voice_stop": "Stop Listening",
+    },
+    "hi": {
+        "nav_home": "होम",
+        "nav_chatbot": "AI चैटबॉट",
+        "nav_weather": "मौसम की जानकारी",
+        "nav_centers": "निकटतम केंद्र",
+        "title": "कृषि विजन AI - स्मार्ट खेती सहायक",
+        "detect_header": "फसल रोग पहचान",
+        "upload_text": "पत्ती की तस्वीर अपलोड करें या खींचें",
+        "detect_btn": "बीमारी का पता लगाएं",
+        "voice_listen": "सुनना शुरू करें",
+        "voice_stop": "सुनना बंद करें",
+    },
+    "te": {
+        "nav_home": "హోమ్",
+        "nav_chatbot": "AI చాట్‌బాట్",
+        "nav_weather": "వాతావరణ సమాచారం",
+        "nav_centers": "సమీప కేంద్రాలు",
+        "title": "కృషివిజన్ AI - స్మార్ట్ వ్యవసాయ సహాయకుడు",
+        "detect_header": "పంట వ్యాధి గుర్తింపు",
+        "upload_text": "ఆకు చిత్రాన్ని అప్‌లోడ్ చేయండి లేదా తీయండి",
+        "detect_btn": "తెగులను గుర్తించండి",
+        "voice_listen": "వినడం ప్రారంభించండి",
+        "voice_stop": "వినడం ఆపు చేయండి",
+    }
+}

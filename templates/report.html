@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="card shadow-sm p-4">
+        <h2 class="fw-bold mb-3">KrishiVision AI Report</h2>
+        <p><strong>Crop:</strong> {{ entry.crop }}</p>
+        <p><strong>Disease:</strong> {{ entry.disease_name }}</p>
+        <p><strong>Confidence:</strong> {{ '%.1f'|format(entry.confidence * 100) }}%</p>
+        <p><strong>Severity:</strong> {{ entry.severity }}</p>
+        <p><strong>Treatment:</strong> {{ entry.treatment }}</p>
+        <p><strong>Pesticide:</strong> {{ entry.pesticide }}</p>
+        <p><strong>Date:</strong> {{ entry.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+        {% if entry.image_path %}
+        <img src="{{ entry.image_path }}" class="img-fluid rounded-3 mt-3" alt="Uploaded disease image">
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

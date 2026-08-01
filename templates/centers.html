@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+
+{% block extra_head %}
+<style>
+    .centers-shell {
+        display: grid;
+        gap: 1rem;
+    }
+
+    .search-container {
+        margin-bottom: 10px;
+    }
+
+    .search-container input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #c5d8c4;
+        border-radius: 8px;
+        font-size: 15px;
+        background: #fcfdfc;
+    }
+
+    .centers-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .center-card {
+        background: linear-gradient(135deg, rgba(12, 34, 24, 0.96), rgba(8, 24, 17, 0.96));
+        border: 1px solid rgba(97, 232, 157, 0.2);
+        border-top: 5px solid #61e89d;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+        color: #f5fff8;
+    }
+
+    .center-card h3 {
+        margin-top: 0;
+        color: #f5fff8;
+        font-size: 18px;
+    }
+
+    .badge {
+        display: inline-block;
+        background: rgba(97, 232, 157, 0.16);
+        color: #95efb4;
+        padding: 4px 8px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .detail-row {
+        margin: 8px 0;
+        font-size: 14px;
+        color: #dcefe2;
+    }
+
+    .detail-row strong {
+        color: #f5fff8;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-3">
+    <div class="centers-shell">
+        <h2>📍 Authorized Agricultural Centers & KVKs</h2>
+        <p style="margin-bottom: 10px;">Find government agricultural research stations, soil testing laboratories, and district extension centers near you.</p>
+
+        <div class="search-container">
+            <input type="text" id="districtSearch" onkeyup="filterCenters()" placeholder="Search by District or Center Name (e.g., Bidar, Hyderabad, Rangareddy, Warangal)...">
+        </div>
+
+        <div class="centers-grid" id="centersGrid">
+            <div class="center-card" data-location="bidar bidralli krishi vigyan kendra">
+                <span class="badge">Krishi Vigyan Kendra (KVK)</span>
+                <h3>KVK Bidar / Regional Center</h3>
+                <div class="detail-row"><strong>District:</strong> Bidar / Border Region</div>
+                <div class="detail-row"><strong>Address:</strong> Main Agricultural Research Station Campus, Near district HQ, Bidar, Karnataka-Telangana Border</div>
+                <div class="detail-row"><strong>Services:</strong> Soil health card testing, seed distribution, crop disease advisory.</div>
+            </div>
+
+            <div class="center-card" data-location="hyderabad rajendranagar professor jayashankar telangana state agricultural university pjtsau">
+                <span class="badge">State Agricultural University</span>
+                <h3>PJTSAU Main Research Station</h3>
+                <div class="detail-row"><strong>District:</strong> Hyderabad / Rangareddy</div>
+                <div class="detail-row"><strong>Address:</strong> Rajendranagar, Hyderabad, Telangana 500030</div>
+                <div class="detail-row"><strong>Services:</strong> Advanced plant pathology lab, soil testing, pesticide residue analysis.</div>
+            </div>
+
+            <div class="center-card" data-location="rangareddy district agriculture office">
+                <span class="badge">District Agriculture Office</span>
+                <h3>DAO Office Rangareddy</h3>
+                <div class="detail-row"><strong>District:</strong> Rangareddy</div>
+                <div class="detail-row"><strong>Address:</strong> Collectorate Complex, L.B. Nagar, Hyderabad, Telangana</div>
+                <div class="detail-row"><strong>Services:</strong> Government subsidy schemes, fertilizer permits, farmer training camps.</div>
+            </div>
+
+            <div class="center-card" data-location="warangal kvk mamnoor">
+                <span class="badge">Krishi Vigyan Kendra (KVK)</span>
+                <h3>KVK Warangal (Mamnoor)</h3>
+                <div class="detail-row"><strong>District:</strong> Hanamkonda / Warangal</div>
+                <div class="detail-row"><strong>Address:</strong> Agricultural Research Station, Mamnoor, Warangal, Telangana</div>
+                <div class="detail-row"><strong>Services:</strong> Pest monitoring, micro-irrigation guidance, organic farming support.</div>
+            </div>
+
+            <div class="center-card" data-location="nizamabad kvk rudrur">
+                <span class="badge">Krishi Vigyan Kendra (KVK)</span>
+                <h3>KVK Rudrur</h3>
+                <div class="detail-row"><strong>District:</strong> Nizamabad</div>
+                <div class="detail-row"><strong>Address:</strong> Regional Sugarcane and Rice Research Station, Rudrur, Nizamabad, Telangana</div>
+                <div class="detail-row"><strong>Services:</strong> Crop variety testing, soil chemistry lab, pest advisory.</div>
+            </div>
+
+            <div class="center-card" data-location="karimnagar kvk langarhouse">
+                <span class="badge">Krishi Vigyan Kendra (KVK)</span>
+                <h3>KVK Karimnagar</h3>
+                <div class="detail-row"><strong>District:</strong> Karimnagar</div>
+                <div class="detail-row"><strong>Address:</strong> Jyothinagar, Karimnagar, Telangana</div>
+                <div class="detail-row"><strong>Services:</strong> Soil testing, horticulture training, weather-based crop advisories.</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    function filterCenters() {
+        const input = document.getElementById('districtSearch').value.toLowerCase();
+        const cards = document.getElementsByClassName('center-card');
+
+        for (let i = 0; i < cards.length; i++) {
+            const text = cards[i].getAttribute('data-location') + ' ' + cards[i].innerText.toLowerCase();
+            if (text.includes(input)) {
+                cards[i].style.display = '';
+            } else {
+                cards[i].style.display = 'none';
+            }
+        }
+    }
+</script>
+{% endblock %}
